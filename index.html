@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIU-Learners Pace v2 | Kampala International University</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="toast-area" class="toast-area"></div>
+
+<!-- ═══ SPLASH ═══ -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-wrap">
+    <img src="assets/kiu-logo.jpg" alt="KIU Logo" class="splash-logo" />
+    <div class="splash-title">KIU-Learners Pace</div>
+    <div class="splash-sub">Competency-Based Learning Platform</div>
+    <div class="splash-track"><div id="splash-bar" class="splash-bar"></div></div>
+    <div class="splash-tagline">Kampala International University · Uganda & Rwanda</div>
+  </div>
+</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="screen-login" class="screen">
+  <div class="login-bg">
+    <div class="login-card">
+      <div class="login-logo-row">
+        <img src="assets/kiu-logo.jpg" alt="KIU" class="login-logo" />
+        <div>
+          <div class="login-brand">KIU-Learners Pace</div>
+          <div class="login-tagline">Competency-Based Learning</div>
+        </div>
+      </div>
+      <div class="login-tabs">
+        <button class="login-tab-btn active" data-tab="student" onclick="setLoginTab('student')">🎓 Student</button>
+        <button class="login-tab-btn" data-tab="lecturer" onclick="setLoginTab('lecturer')">👩‍🏫 Lecturer</button>
+        <button class="login-tab-btn" data-tab="admin" onclick="setLoginTab('admin')">⚙️ Admin</button>
+      </div>
+
+      <!-- Student -->
+      <div id="login-student" class="login-panel active">
+        <p class="login-intro">Enter your Student ID and Full Name to access your learning dashboard.</p>
+        <label class="form-label">Student ID</label>
+        <input id="student-sid" class="form-input" placeholder="e.g. KIU/2024/001" autocomplete="off" />
+        <label class="form-label">Full Name</label>
+        <input id="student-name" class="form-input" placeholder="e.g. Nakato Sarah" autocomplete="name" />
+        <button id="btn-student-login" class="btn-primary btn-login" onclick="loginStudent()">Sign In →</button>
+      </div>
+
+      <!-- Lecturer -->
+      <div id="login-lecturer" class="login-panel">
+        <p class="login-intro">Sign in with your lecturer credentials provided by the Administrator.</p>
+        <label class="form-label">Username</label>
+        <input id="lec-username" class="form-input" placeholder="e.g. jmukasa" autocomplete="username" />
+        <label class="form-label">Password</label>
+        <input id="lec-password" class="form-input" type="password" placeholder="Your password" autocomplete="current-password" />
+        <button id="btn-lec-login" class="btn-primary btn-login" onclick="loginLecturer()">Sign In →</button>
+      </div>
+
+      <!-- Admin -->
+      <div id="login-admin" class="login-panel">
+        <p class="login-intro">Administrator access only.</p>
+        <label class="form-label">Username</label>
+        <input id="admin-username" class="form-input" placeholder="kiu.admin" autocomplete="username" />
+        <label class="form-label">Password</label>
+        <input id="admin-password" class="form-input" type="password" placeholder="Admin password" autocomplete="current-password" />
+        <button class="btn-primary btn-login" onclick="loginAdmin()">Sign In →</button>
+      </div>
+
+      <div class="login-footer">© <span id="yr"></span> Kampala International University. All rights reserved.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STUDENT ═══ -->
+<div id="screen-student" class="screen">
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <img src="assets/kiu-logo.jpg" alt="KIU" class="nav-logo" />
+      <span class="nav-brand">KIU-Learners Pace</span>
+    </div>
+    <div class="top-bar-right">
+      <span class="nav-user">🎓 <span id="student-header-name"></span></span>
+      <button class="btn-logout" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Unit Selector -->
+  <div id="unit-selector" class="active-panel content-area">
+    <div class="dashboard-hero">
+      <div class="hero-text">
+        <h1>Your Learning Dashboard</h1>
+        <p>Complete all 5 course units at your own pace. Each unit unlocks progressively.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-val" id="stat-total-units">5</div><div class="stat-lbl">Course Units</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-completed-mods">0/25</div><div class="stat-lbl">Modules Done</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-student-id">—</div><div class="stat-lbl">Student ID</div></div>
+      </div>
+    </div>
+    <div id="units-grid" class="units-grid"></div>
+  </div>
+
+  <!-- Unit Dashboard -->
+  <div id="unit-dash" class="content-area">
+    <div id="unit-dash-header" class="unit-dash-header">
+      <button class="btn-back btn-back-dash" onclick="backToUnits()">← All Units</button>
+      <div id="unit-dash-title" class="unit-dash-title-text"></div>
+    </div>
+    <div class="unit-dash-desc-row"><p id="unit-dash-desc"></p></div>
+    <h2 class="section-heading">📚 Modules</h2>
+    <div id="module-list" class="module-list"></div>
+    <h2 class="section-heading">📝 Practical Assessment</h2>
+    <div id="unit-practical-preview"></div>
+  </div>
+
+  <!-- Module Reader -->
+  <div id="module-reader" class="content-area"></div>
+
+  <!-- Quiz Panel -->
+  <div id="quiz-panel" class="content-area"></div>
+
+  <!-- Practical Panel -->
+  <div id="practical-panel" class="content-area"></div>
+</div>
+
+<!-- ═══ LECTURER ═══ -->
+<div id="screen-lecturer" class="screen">
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <img src="assets/kiu-logo.jpg" alt="KIU" class="nav-logo" />
+      <span class="nav-brand">KIU-Learners Pace</span>
+      <span class="nav-role-badge lecturer">Lecturer Portal</span>
+    </div>
+    <div class="top-bar-right">
+      <span class="nav-user">👩‍🏫 <span id="lecturer-header-name"></span></span>
+      <button class="btn-logout" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="content-area">
+    <!-- Units list -->
+    <div id="lec-units-view" class="active-panel">
+      <div class="lec-page-header">
+        <h1>My Allocated Units</h1>
+        <p>Select a unit to manage students and practical assessments.</p>
+      </div>
+      <div id="lec-units-container"></div>
+    </div>
+
+    <!-- Unit detail -->
+    <div id="lec-unit-detail">
+      <div id="lec-detail-header" class="unit-dash-header">
+        <button class="btn-back" onclick="backToLecUnits()">← My Units</button>
+        <div id="lec-detail-title" class="unit-dash-title-text"></div>
+      </div>
+
+      <div class="lec-tabs">
+        <button class="lec-tab-btn active" onclick="switchLecTab('students', this)">👥 Students</button>
+        <button class="lec-tab-btn" onclick="switchLecTab('practical', this)">📝 Practical</button>
+      </div>
+
+      <!-- Students tab -->
+      <div id="lec-tab-students" class="lec-tab-panel active">
+        <h3>Student Progress</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Student ID</th><th>Name</th><th>Progress</th><th>Modules</th><th>Practical</th></tr></thead>
+            <tbody id="lec-students-tbody"><tr><td colspan="5" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Practical tab -->
+      <div id="lec-tab-practical" class="lec-tab-panel">
+        <div id="lec-practical-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<div id="screen-admin" class="screen">
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <img src="assets/kiu-logo.jpg" alt="KIU" class="nav-logo" />
+      <span class="nav-brand">KIU-Learners Pace</span>
+      <span class="nav-role-badge admin">Admin Portal</span>
+    </div>
+    <div class="top-bar-right">
+      <span class="nav-user">⚙️ <span id="admin-header-name"></span></span>
+      <button class="btn-logout" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="content-area">
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-tab="overview" onclick="setAdminTab('overview')">📊 Overview</button>
+      <button class="admin-tab-btn" data-tab="students" onclick="setAdminTab('students')">🎓 Students</button>
+      <button class="admin-tab-btn" data-tab="lecturers" onclick="setAdminTab('lecturers')">👩‍🏫 Lecturers</button>
+      <button class="admin-tab-btn" data-tab="logs" onclick="setAdminTab('logs')">📋 Activity Log</button>
+    </div>
+
+    <!-- Overview -->
+    <div id="admin-overview" class="admin-panel active">
+      <div class="admin-stats-row">
+        <div class="admin-stat-card students"><div class="ast-val" id="admin-stat-students">—</div><div class="ast-lbl">Total Students</div></div>
+        <div class="admin-stat-card lecturers"><div class="ast-val" id="admin-stat-lecturers">—</div><div class="ast-lbl">Lecturers</div></div>
+        <div class="admin-stat-card units"><div class="ast-val" id="admin-stat-units">5</div><div class="ast-lbl">Course Units</div></div>
+      </div>
+      <h3 class="section-heading">Unit Overview</h3>
+      <div id="admin-units-overview" class="admin-units-grid"></div>
+    </div>
+
+    <!-- Students -->
+    <div id="admin-students" class="admin-panel">
+      <h2>All Students</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Student ID</th><th>Name</th><th>Unit Progress</th></tr></thead>
+          <tbody id="admin-students-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Lecturers -->
+    <div id="admin-lecturers" class="admin-panel">
+      <div class="admin-panel-header">
+        <h2>Lecturers</h2>
+        <button class="btn-primary" onclick="showAddLecturerForm()">+ Add Lecturer</button>
+      </div>
+
+      <!-- Add form -->
+      <div id="add-lec-form" class="admin-form-card hidden">
+        <h3>New Lecturer</h3>
+        <label class="form-label">Full Name</label>
+        <input id="new-lec-name" class="form-input" placeholder="e.g. Dr. Musa Kiggundu" />
+        <label class="form-label">Username</label>
+        <input id="new-lec-username" class="form-input" placeholder="e.g. mkiggundu" />
+        <label class="form-label">Password (min 8 chars)</label>
+        <input id="new-lec-password" class="form-input" type="password" placeholder="Set a password" />
+        <label class="form-label">Allocate Units</label>
+        <div id="new-lec-units" class="unit-checkboxes">
+          ${window.UNITS ? window.UNITS.map(u => `<label class="unit-checkbox"><input type="checkbox" value="${u.id}" /> ${u.icon} ${u.code}: ${u.title}</label>`).join("") : ""}
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="saveNewLecturer()">💾 Save Lecturer</button>
+          <button class="btn-secondary" onclick="showAddLecturerForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="admin-lecturers-list" class="admin-lecturers-list"></div>
+    </div>
+
+    <!-- Logs -->
+    <div id="admin-logs" class="admin-panel">
+      <div class="admin-panel-header">
+        <h2>Activity Log</h2>
+        <button class="btn-secondary" onclick="clearAdminLogs()">🗑 Clear Logs</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Timestamp</th><th>Event</th><th>Student ID</th><th>Unit</th><th>Score</th></tr></thead>
+          <tbody id="admin-logs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Lecturer Modal -->
+  <div id="edit-lec-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Lecturer</h3>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <label class="form-label">Full Name</label>
+      <input id="edit-lec-name" class="form-input" />
+      <input id="edit-lec-username" class="form-input" type="hidden" />
+      <label class="form-label">New Password (leave blank to keep current)</label>
+      <input id="edit-lec-new-password" class="form-input" type="password" placeholder="New password (optional)" />
+      <label class="form-label">Allocated Units</label>
+      <div class="unit-checkboxes">
+        ${window.UNITS ? window.UNITS.map(u => `<label class="unit-checkbox"><input type="checkbox" data-unit-id="${u.id}" /> ${u.icon} ${u.code}: ${u.title}</label>`).join("") : ""}
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="saveEditLecturer()">💾 Save Changes</button>
+        <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  // Populate unit checkboxes after UNITS loaded
+  function populateUnitCheckboxes(containerId) {
+    const c = document.getElementById(containerId);
+    if (!c || !window.UNITS) return;
+    c.innerHTML = window.UNITS.map(u =>
+      `<label class="unit-checkbox"><input type="checkbox" value="${u.id}" /> ${u.icon} ${u.code}: ${u.title}</label>`
+    ).join("");
+  }
+  window.switchLecTab = function(tab, btn) {
+    document.querySelectorAll(".lec-tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".lec-tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("lec-tab-"+tab).classList.add("active");
+    if (tab === "practical") loadLecPractical();
+  };
+</script>
+<script src="js/content.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
